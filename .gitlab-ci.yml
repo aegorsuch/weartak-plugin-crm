@@ -11,6 +11,13 @@ variables:
   KUBERNETES_MEMORY_LIMIT: "8Gi"
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
 
+cache:
+  key: "weartak-plugin-gradle-protected"
+  paths:
+    - .gradle/wrapper/
+    - .gradle/caches/
+  policy: pull-push
+
 stages:
   - test
   - build
@@ -111,7 +118,7 @@ unit_tests:
         --no-daemon --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process \
         "-PweartakPluginSdkAar=$SDK_AAR" \
         "-PweartakHostServicesSdkAar=$HOST_SDK_AAR" \
-        clean :app:assembleRelease --console=plain
+        :app:assembleRelease --console=plain
       APK="$(find app/build/outputs/apk/release -type f -name '*.apk' | head -1)"
       [ -n "$APK" ] || { echo "ERROR: No release APK"; exit 1; }
       SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/android-sdk-linux}}"
