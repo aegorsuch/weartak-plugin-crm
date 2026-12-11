@@ -1,9 +1,11 @@
 package com.weartak.plugin.crm.service
 
 import android.app.Application
+import android.content.ComponentName
 import android.os.Bundle
 import com.weartak.plugin.crm.BuildConfig
 import com.weartak.plugin.crm.data.CrmDataRepository
+import com.weartak.plugin.crm.presentation.CrmReserveActivity
 import com.weartak.plugin.sdk.lifecycle.PluginLifecycleMachine
 import com.weartak.plugin.sdk.model.MainUiCardTypes
 import com.weartak.plugin.sdk.model.PluginInitParcel
@@ -33,6 +35,22 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class CrmPluginRuntimeTest {
+    @Test
+    fun appAndPluginMenuNamesMatchBuildVariant() {
+        val context = RuntimeEnvironment.getApplication()
+        val expectedPluginName = if (BuildConfig.DEBUG) "CRM Dev" else "CRM"
+        val expectedAppName = "WearTAK Plugin $expectedPluginName"
+        val packageManager = context.packageManager
+        val activityInfo = packageManager.getActivityInfo(
+            ComponentName(context, CrmReserveActivity::class.java),
+            0,
+        )
+
+        assertEquals(expectedPluginName, context.applicationInfo.loadLabel(packageManager).toString())
+        assertEquals(expectedAppName, activityInfo.loadLabel(packageManager).toString())
+        assertEquals(expectedPluginName, CrmPluginRuntime.getPluginInfo().displayName)
+    }
+
     @Test
     fun v2InitializationNegotiatesAndSubscribesToHostPpg() {
         val context = RuntimeEnvironment.getApplication()

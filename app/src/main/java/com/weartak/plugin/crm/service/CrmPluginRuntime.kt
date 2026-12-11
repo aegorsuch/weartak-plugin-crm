@@ -194,7 +194,7 @@ object CrmPluginRuntime {
 
     fun getPluginInfo() = PluginInfoParcel(
         pluginId = BuildConfig.APPLICATION_ID,
-        displayName = "CRM",
+        displayName = if (BuildConfig.DEBUG) "CRM Dev" else "CRM",
         versionName = BuildConfig.VERSION_NAME,
         packageName = BuildConfig.APPLICATION_ID,
         description = "Compensatory Reserve Measure plugin.",
