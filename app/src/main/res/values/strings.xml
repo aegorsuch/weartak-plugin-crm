@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CRM</string>
+    <string name="launcher_name">WearTAK Plugin CRM</string>
     <string name="crm_warning_title">CRM status</string>
     <string name="crm_warning_status_format">CRM %2$s: %1$d</string>
     <string name="crm_warning_summary">%1$d / 100\n%2$s</string>
