@@ -94,11 +94,18 @@ android {
         versionCode = wearVersion.code
         versionName = wearVersion.name
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        manifestPlaceholders["pluginServicePermission"] = "com.weartak.plugin.permission.BIND_PLUGIN"
     }
 
     buildTypes {
         debug {
             isMinifyEnabled = false
+        }
+        create("dev") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".dev"
+            signingConfig = null
+            manifestPlaceholders["pluginServicePermission"] = "com.weartak.wearos.dev.permission.BIND_PLUGIN"
         }
         release {
             isMinifyEnabled = false

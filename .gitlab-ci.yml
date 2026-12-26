@@ -67,12 +67,16 @@ unit_tests:
         --no-daemon --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process \
         "-PweartakPluginSdkAar=$SDK_AAR" \
         "-PweartakHostServicesSdkAar=$HOST_SDK_AAR" \
-        :app:testDebugUnitTest :app:assembleDebug --console=plain
+        :app:testDebugUnitTest :app:testDevUnitTest :app:assembleDebug :app:assembleDev --console=plain
   artifacts:
     when: always
     expire_in: 7 days
     reports:
-      junit: app/build/test-results/testDebugUnitTest/*.xml
+      junit:
+        - app/build/test-results/testDebugUnitTest/*.xml
+        - app/build/test-results/testDevUnitTest/*.xml
+    paths:
+      - app/build/outputs/apk/dev/*-unsigned.apk
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH'
